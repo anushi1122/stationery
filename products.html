@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - PaperBloom</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="products.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">PaperBloom</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html" class="active">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- Products Hero -->
+  <section class="products-hero">
+    <h1>All Products</h1>
+    <p>Browse our complete collection</p>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <input type="text" placeholder="Search products or categories..." class="search-bar" onkeyup="searchProducts()">
+
+    <select class="filter-category">
+      <option>All Categories</option>
+      <option>Writing Instruments</option>
+      <option>Paper Products</option>
+      <option>Correction Tools</option>
+      <option>Adhesives & Fasteners</option>
+    </select>
+
+    <select class="filter-sort">
+      <option>Default</option>
+      <option>Price: Low to High</option>
+      <option>Price: High to Low</option>
+      <option>Newest</option>
+      <option>Best Rated</option>
+    </select>
+  </section>
+
+  <!-- Products Grid -->
+  <main class="products-container">
+    <p class="showing-text">Showing 12 products</p>
+    <div class="product-grid">
+
+      <!-- 8 products copied from index.html -->
+      <div class="product-card" data-category="Writing Instruments">
+        <span class="badge">67% OFF</span>
+        <img src="assets/pen.webp" alt="FLAIR Move Gel Pen">
+        <h3>FLAIR Move Gel Pen</h3>
+        <p class="author">Smooth writing</p>
+        <span class="rating">⭐ 4.9 (8,420 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹197</span>
+          <span class="original-price">₹599</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Writing Instruments">
+        <span class="badge">69% OFF</span>
+        <img src="assets/dual-marker.webp" alt="KLIFFOO Dual Tip Art Markers">
+        <h3>KLIFFOO Dual Tip Art Markers</h3>
+        <p class="author">Dual-tip vibrant markers</p>
+        <span class="rating">⭐ 4.8 (2,341 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹399</span>
+          <span class="original-price">₹1,299</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Paper Products">
+        <span class="badge">1% OFF</span>
+        <img src="assets/sketch.webp" alt="Anupam Sketch-O Sketchbook">
+        <h3>Anupam Sketch-O Sketchbook</h3>
+        <p class="author">Thick paper sketchpad</p>
+        <span class="rating">⭐ 4.8 (9,500 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹150</span>
+          <span class="original-price">₹160</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Adhesives & Fasteners">
+        <span class="badge">67% OFF</span>
+        <img src="assets/tape.jpg" alt="UCRAVO Double-Sided Tape">
+        <h3>UCRAVO Double-Sided Tape</h3>
+        <p class="author">Strong reusable adhesive</p>
+        <span class="rating">⭐ 4.7 (5,012 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹197</span>
+          <span class="original-price">₹599</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Writing Instruments">
+        <span class="badge">14% OFF</span>
+        <img src="assets/doms.webp" alt="DOMS Pastel Brush Pens">
+        <h3>DOMS Pastel Brush Pens</h3>
+        <p class="author">Pastel brush pens</p>
+        <span class="rating">⭐ 4.7 (7,300 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹171</span>
+          <span class="original-price">₹200</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Paper Products">
+        <span class="badge">52% OFF</span>
+        <img src="assets/blank.jpg" alt="LAURET BLANC Journal">
+        <h3>LAURET BLANC Journal</h3>
+        <p class="author">Premium ruled notebook</p>
+        <span class="rating">⭐ 4.7 (3,200 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹169</span>
+          <span class="original-price">₹349</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Writing Instruments">
+        <span class="badge">2% OFF</span>
+        <img src="assets/pencil.webp" alt="BRUSTRO Mechanical Pencil Set">
+        <h3>BRUSTRO Mechanical Pencil Set</h3>
+        <p class="author">Metal body pencil with HB & 2B leads</p>
+        <span class="rating">⭐ 4.6 (12,450 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹273</span>
+          <span class="original-price">₹279</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Paper Products">
+        <span class="badge">55% OFF</span>
+        <img src="assets/classmate.jpg" alt="Classmate Pulse Notebook">
+        <h3>Classmate Pulse Notebook</h3>
+        <p class="author">Spiral-bound, 300–500 pages</p>
+        <span class="rating">⭐ 4.6 (4,100 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹193</span>
+          <span class="original-price">₹350</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Correction Tools">
+        <span class="badge">15% OFF</span>
+        <img src="assets/highlighter.webp" alt="Highlighter Set">
+        <h3>Stabilo Boss Highlighter Pack</h3>
+        <p class="author">Pack of 5, assorted neon colors</p>
+        <span class="rating">⭐ 4.6 (140 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹220</span>
+          <span class="original-price">₹260</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Writing Instruments">
+        <span class="badge">30% OFF</span>
+        <img src="assets/gelpen.webp" alt="Gel Pen Pack">
+        <h3>Reynolds Trimax Gel Pen Set</h3>
+        <p class="author">Pack of 10, smooth ink flow</p>
+        <span class="rating">⭐ 4.7 (180 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹350</span>
+          <span class="original-price">₹500</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Paper Products">
+        <span class="badge">17% OFF</span>
+        <img src="assets/stickynotes.webp" alt="Sticky Notes">
+        <h3>Inkarto Sticky Notes</h3>
+        <p class="author">Pack of 6, pastel shades</p>
+        <span class="rating">⭐ 4.5 (110 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹150</span>
+          <span class="original-price">₹180</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card" data-category="Adhesives & Fasteners">
+        <span class="badge">13% OFF</span>
+        <img src="assets/stepler.webp" alt="Stapler">
+        <h3>Kangaro Mini Stapler</h3>
+        <p class="author">Compact, 100 staples included</p>
+        <span class="rating">⭐ 4.6 (95 reviews)</span>
+        <div class="price-container">
+          <span class="price">₹130</span>
+          <span class="original-price">₹150</span>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+
+
+
+
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-links">
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Connect With Us</h4>
+        <div class="social-icons">
+          <a href="#">Facebook</a>
+          <a href="#">Instagram</a>
+          <a href="#">Twitter</a>
+          <a href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <p>© 2026 PaperBloom | Made by Anushi</p>
+  </footer>
+
+  <script>
+
+    // Selectors
+    const categoryFilter = document.querySelector(".filter-category");
+    const products = document.querySelectorAll(".product-card");
+    const showingText = document.querySelector(".showing-text");
+
+    // 🔹 Function to filter products by category
+    function filterProducts(selected) {
+      let count = 0;
+      products.forEach(product => {
+        if (selected === "All Categories" || product.dataset.category === selected) {
+          product.style.display = "block";
+          count++;
+        } else {
+          product.style.display = "none";
+        }
+      });
+      showingText.textContent = `Showing ${count} products`;
+    }
+
+    // 🔹 Dropdown change event
+    if (categoryFilter) {
+      categoryFilter.addEventListener("change", function () {
+        filterProducts(this.value);
+      });
+    }
+
+    // 🔹 URL parameter check (for category links)
+    const params = new URLSearchParams(window.location.search);
+    let categoryParam = params.get("category");
+
+    // Decode special characters like %26 → &
+    if (categoryParam) {
+      categoryParam = decodeURIComponent(categoryParam);
+
+      // Set dropdown value if exists
+      if (categoryFilter) {
+        categoryFilter.value = categoryParam;
+      }
+
+      // Apply filter
+      filterProducts(categoryParam);
+    } else {
+      filterProducts("All Categories");
+    }
+
+
+
+
+
+
+  </script>
+
+  <script>
+    function searchProducts() {
+      // Get search query
+      let query = document.querySelector(".search-bar").value.toLowerCase();
+
+      // Get all product cards
+      let products = document.querySelectorAll(".product-card");
+
+      // Loop through products and filter
+      products.forEach(product => {
+        let name = product.querySelector("h3").textContent.toLowerCase();
+        let category = product.getAttribute("data-category").toLowerCase();
+
+        if (name.includes(query) || category.includes(query)) {
+          product.style.display = "block";
+        } else {
+          product.style.display = "none";
+        }
+      });
+    }
+  </script>
+
+
+  <script>
+    document.querySelector(".filter-sort").addEventListener("change", function () {
+      let sortValue = this.value;
+      let productGrid = document.querySelector(".product-grid");
+      let products = Array.from(productGrid.querySelectorAll(".product-card"));
+
+      if (sortValue === "Price: Low to High") {
+        products.sort((a, b) => {
+          let priceA = parseInt(a.querySelector(".price").textContent.replace("₹", ""));
+          let priceB = parseInt(b.querySelector(".price").textContent.replace("₹", ""));
+          return priceA - priceB;
+        });
+      } else if (sortValue === "Price: High to Low") {
+        products.sort((a, b) => {
+          let priceA = parseInt(a.querySelector(".price").textContent.replace("₹", ""));
+          let priceB = parseInt(b.querySelector(".price").textContent.replace("₹", ""));
+          return priceB - priceA;
+        });
+      } else if (sortValue === "Best Rated") {
+        products.sort((a, b) => {
+          let ratingA = parseFloat(a.querySelector(".rating").textContent.match(/([0-9]\.[0-9])/)[0]);
+          let ratingB = parseFloat(b.querySelector(".rating").textContent.match(/([0-9]\.[0-9])/)[0]);
+          return ratingB - ratingA;
+        });
+      } else if (sortValue === "Newest") {
+        // Agar tumhare products me "data-date" attribute ho, to usko use karo
+        products.sort((a, b) => {
+          let dateA = new Date(a.getAttribute("data-date") || 0);
+          let dateB = new Date(b.getAttribute("data-date") || 0);
+          return dateB - dateA;
+        });
+      } else {
+        // Default: original order
+        products = Array.from(productGrid.querySelectorAll(".product-card"));
+      }
+
+      // Re-render sorted products
+      productGrid.innerHTML = "";
+      products.forEach(p => productGrid.appendChild(p));
+    });
+  </script>
+
+
+  <script>
+    // Add to Cart functionality
+    document.querySelectorAll(".product-card .btn").forEach(button => {
+      button.addEventListener("click", function () {
+        const card = this.closest(".product-card");
+        const productName = card.querySelector("h3").textContent;
+        const productPrice = card.querySelector(".price").textContent;
+
+        // Get existing cart or create new
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        // Add product
+        cart.push({ name: productName, price: productPrice });
+
+        // Save back to localStorage
+        localStorage.setItem("cart", JSON.stringify(cart));
+
+        alert(productName + " added to cart!");
+      });
+    });
+  </script>
+
+</body>
+
+</html>

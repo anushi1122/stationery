@@ -1,0 +1,242 @@
+/* Cart Page Styles */
+
+/* Ensure full height layout for sticky footer */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Cart Hero */
+.cart-hero {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: #f3ebd9;
+}
+
+.cart-hero h1 {
+  font-size: 2rem;
+  color: #1c2e24;
+  margin-bottom: 1rem;
+}
+
+.cart-hero p {
+  font-size: 1.1rem;
+  color: #3b5245;
+}
+
+/* Cart Container */
+.cart-container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #f3ebd9;
+  /* warm pastel beige */
+  border: 1px solid #e0d4b8;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(28, 46, 36, 0.08);
+  flex: 1;
+}
+
+/* Empty Cart Message */
+.cart-empty {
+  font-size: 1.2rem;
+  color: #3b5245;
+  margin-bottom: 1rem;
+}
+
+.cart-empty strong {
+  color: #1c2e24;
+}
+
+/* Browse Button */
+.browse-btn {
+  background: #e76f51;
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.browse-btn:hover {
+  background: #cf5b3d;
+  transform: scale(1.02);
+}
+
+/* Cart Items */
+.cart-items {
+  margin-top: 2rem;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #fdfaf2;
+  /* soft cream */
+  border: 1px solid #e0d4b8;
+  border-radius: 5px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cart-item h3 {
+  color: #1c2e24;
+  font-size: 1.1rem;
+}
+
+.cart-item .price {
+  font-weight: bold;
+  color: #1c2e24;
+}
+
+.cart-item .remove-btn {
+  background: #1c2e24;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.cart-item .remove-btn:hover {
+  background: #e76f51;
+}
+
+/* Footer */
+footer {
+  background: #1c2e24;
+  color: #fdfaf2;
+  padding: 2rem;
+  margin-top: auto;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+footer p {
+  text-align: center;
+  font-size: 0.9rem;
+  color: #8fa396;
+}
+
+.cart-wrapper {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+}
+
+/* Left side: items list */
+.cart-left {
+  flex: 2;
+}
+
+/* Right side: order summary */
+.cart-right {
+  flex: 1;
+  border: 1px solid #d3c7aa;
+  padding: 1.5rem;
+  background: #ffffff;
+  /* crisp white */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(28, 46, 36, 0.08);
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.order-summary h2 {
+  margin-bottom: 1rem;
+  color: #e76f51;
+  /* accent heading */
+}
+
+.order-summary p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+  color: #3b5245;
+}
+
+.order-summary h3 {
+  font-weight: bold;
+  font-size: 1.2rem;
+  color: #4caf50;
+  /* highlight grand total */
+}
+
+/* Cart Actions */
+.cart-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cart-actions button {
+  padding: 0.7rem;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+}
+
+/* Buttons */
+.continue-btn {
+  background: #2196f3;
+  color: white;
+}
+
+.clear-btn {
+  background: #f44336;
+  color: white;
+}
+
+.checkout-btn {
+  background: #4caf50;
+  color: white;
+}
+
+/* Center the cart wrapper when empty */
+.cart-wrapper.empty-layout {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  min-height: 40vh;
+  /* Keeps it vertically spaced out */
+}
+
+/* Center-align the empty message box */
+.cart-wrapper.empty-layout .cart-left {
+  flex: none;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* Optional: Make the button look balanced */
+.cart-wrapper.empty-layout .browse-btn {
+  margin-top: 1rem;
+}
+
+/* Remove underline and default blue link color from anchor tags wrapping buttons */
+.cart-actions a,
+.cart-left a {
+  text-decoration: none;
+  display: inline-block;
+  /* Keeps button dimensions intact */
+}

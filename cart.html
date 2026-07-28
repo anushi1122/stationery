@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - PaperBloom</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="cart.css">
+  <style>
+    /* Cart badge style */
+    .cart-badge {
+      background: #f44336;
+      /* red badge */
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 50%;
+      margin-left: 5px;
+      vertical-align: top;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">PaperBloom</div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li>
+        <a href="cart.html" class="active">
+          🛒 Cart <span id="nav-cart-count" class="cart-badge">0</span>
+        </a>
+      </li>
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <!-- CART HERO -->
+  <section class="cart-hero">
+    <h1><span>🛒</span>Your Shopping Cart (<span id="cart-count">0</span>)</h1>
+    <p>Review your items before checkout</p>
+  </section>
+
+  <!-- CART CONTENT -->
+  <main class="cart-wrapper">
+    <!-- LEFT: Cart Items -->
+    <div class="cart-left">
+      <div id="cart-empty" class="cart-empty">
+        💬 <strong>Your cart is empty</strong><br>
+        Looks like you haven’t added any items yet.
+        <br><br>
+        <a href="products.html"><button class="browse-btn">Continue Shopping</button></a>
+      </div>
+
+      <div id="cart-items" class="cart-items"></div>
+    </div>
+
+    <!-- RIGHT: Order Summary -->
+    <div class="cart-right">
+      <div id="order-summary" class="order-summary"></div>
+      <div class="cart-actions">
+        <!-- Continue Shopping first -->
+        <a href="products.html"><button class="continue-btn" style="display:none;">Continue Shopping</button></a>
+
+        <!-- Clear Cart second -->
+        <button id="clear-cart" class="clear-btn" style="display:none;">Clear Cart</button>
+
+        <!-- Checkout last -->
+        <button id="checkout-btn" class="checkout-btn" style="display:none;">Proceed to Checkout</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <div class="footer-left">
+        <h3>PaperBloom</h3>
+        <p>Stationery designed to brighten your desk.</p>
+      </div>
+      <div class="footer-right">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <p>&copy; 2026 PaperBloom. All rights reserved.</p>
+  </footer>
+
+  <!-- CART SCRIPT -->
+  <script>
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cartItemsDiv = document.getElementById("cart-items");
+    const cartEmptyDiv = document.getElementById("cart-empty");
+    const cartRightDiv = document.querySelector(".cart-right");
+    const cartWrapper = document.querySelector(".cart-wrapper");
+    const orderSummaryDiv = document.getElementById("order-summary");
+    const clearBtn = document.getElementById("clear-cart");
+    const checkoutBtn = document.getElementById("checkout-btn");
+    const continueBtn = document.querySelector(".continue-btn");
+    const cartCountSpan = document.getElementById("cart-count");
+    const navCartCount = document.getElementById("nav-cart-count");
+
+    // Show cart count at top and navbar
+    cartCountSpan.textContent = cart.length;
+    navCartCount.textContent = cart.length;
+
+    if (cart.length === 0) {
+      cartEmptyDiv.style.display = "block";
+      cartRightDiv.style.display = "none"; // Hide empty summary panel
+      cartWrapper.classList.add("empty-layout"); // Optional hook for CSS centering
+    } else {
+      cartEmptyDiv.style.display = "none";
+      cartRightDiv.style.display = "block";
+
+      let subtotal = 0;
+
+      cart.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+          <h3>${item.name}</h3>
+          <span class="price">${item.price}</span>
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        cartItemsDiv.appendChild(div);
+
+        subtotal += parseInt(item.price.replace("₹", ""));
+      });
+
+      // Calculate tax (5% GST)
+      const tax = (subtotal * 0.05).toFixed(2);
+      const shipping = 0; // Free shipping
+      const grandTotal = (subtotal + parseFloat(tax) + shipping).toFixed(2);
+
+      orderSummaryDiv.innerHTML = `
+        <h2>Order Summary</h2>
+        <p>Subtotal: ₹${subtotal}</p>
+        <p>Shipping: FREE</p>
+        <p>Tax (5% GST): ₹${tax}</p>
+        <h3>Grand Total: ₹${grandTotal}</h3>
+      `;
+
+      continueBtn.style.display = "block";
+      clearBtn.style.display = "block";
+      checkoutBtn.style.display = "block";
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      location.reload();
+    }
+
+    clearBtn.addEventListener("click", () => {
+      localStorage.removeItem("cart");
+      alert("Cart cleared!");
+      location.reload();
+    });
+
+    checkoutBtn.addEventListener("click", () => {
+      alert("Proceeding to checkout...");
+      // Later: redirect to checkout.html or payment gateway
+    });
+  </script>
+</body>
+
+</html>
